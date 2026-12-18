@@ -1,0 +1,254 @@
+/* =========================================
+   FARBEN UND SCHRIFT – hier zentral ändern
+   ========================================= */
+:root {
+  --accent: #9a4a24;        /* Rostbraun: Links, Fußzeile */
+  --accent-dark: #7a381a;   /* dunkler beim Darüberfahren */
+  --text: #161616;          /* Haupttext */
+  --muted: #6b6b6b;         /* Nebentext */
+  --line: #e6e6e6;          /* Linien und Rahmen */
+  --bg: #ffffff;            /* Hintergrund */
+  --bg-soft: #f1efed;       /* Foto-Platzhalter */
+
+  /* Systemschrift: lädt keine externen Schriften (gut für den Datenschutz) */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --max-width: 1040px;
+}
+
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+main { flex: 1; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+h1, h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 1rem; }
+
+p { margin: 0 0 1rem; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.muted { color: var(--muted); }
+
+/* ---------- Kopfzeile ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav { display: flex; align-items: center; gap: 28px; }
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--text); }
+
+/* Die aktuelle Seite ist im Menü unterstrichen */
+.nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Startseite: Name und Foto ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); margin-bottom: 0.5rem; }
+
+.hero-sub { font-size: 1.35rem; color: var(--muted); margin: 0; }
+
+.hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--bg-soft);
+}
+
+/* ---------- Abschnitt "Arbeiten" auf der Startseite ---------- */
+.section {
+  padding-top: 64px;
+  padding-bottom: 96px;
+  border-top: 1px solid var(--line);
+}
+.section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+
+/* Breites Bild (Querformat) statt Porträt */
+.hero-photo--wide { aspect-ratio: 3 / 2; }
+
+/* ---------- Unterseiten ---------- */
+.page { padding-top: 64px; padding-bottom: 96px; }
+
+.page h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 2rem; }
+
+.page p { max-width: 62ch; }
+
+/* ---------- Arbeiten ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+
+/* Foto oben in der Karte */
+.card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--bg-soft);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.card-meta { font-size: 0.9rem; color: var(--muted); margin-top: auto; padding-top: 8px; }
+
+/* ---------- Über mich ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--bg-soft);
+}
+
+/* ---------- Impressum ---------- */
+.legal h2 { font-size: 1.15rem; margin-top: 2rem; }
+
+/* ---------- Große Fußzeile ---------- */
+.site-footer {
+  background: var(--accent);
+  color: #fff;
+  padding: 48px 0 20px;
+}
+
+/* gleiche Größe wie die Überschrift "Arbeiten" */
+.footer-cta {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 40ch;
+  margin: 0 0 0.75rem;
+}
+
+.footer-mail {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+  white-space: nowrap;
+}
+.footer-mail:hover { color: #f3ddd2; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.9rem;
+  color: #f3ddd2;
+}
+.footer-bottom nav { display: flex; gap: 20px; }
+.footer-bottom a { color: #f3ddd2; text-decoration: none; }
+.footer-bottom a:hover { color: #fff; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; padding-bottom: 64px; }
+  .hero-photo { max-width: 320px; }
+
+  .page { padding-top: 40px; padding-bottom: 64px; }
+  .section { padding-top: 48px; padding-bottom: 64px; }
+
+  .about { grid-template-columns: 1fr; gap: 28px; }
+  .portrait { max-width: 260px; }
+
+  .site-footer { padding-top: 40px; }
+  .footer-cta { font-size: 1.5rem; }
+  .footer-bottom { margin-top: 32px; }
+}
